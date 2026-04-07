@@ -1,136 +1,148 @@
-# 📊 Analyse du taux de délinquance en France  
-### Webapp interactive — Python / Streamlit
+# 📊 Analyse du taux de délinquance en France — Webapp Streamlit
+
+Ce projet propose une **analyse exploratoire et interactive du taux de délinquance en France** à partir de données publiques officielles.
+Il combine un **pipeline de nettoyage documenté**, un **tableau de bord Streamlit** et une **exploration multi-échelle** (région → commune).
 
 ---
 
-## 🧭 Présentation générale
+## 🎯 Objectifs du projet
 
-Cette webapp interactive permet d’explorer et de visualiser le **taux de délinquance en France**
-sur plusieurs années, à différentes échelles territoriales (**régions** et **communes**).
-
-L’application a été conçue dans une démarche **d’analyse exploratoire de données**, avec un fort
-accent mis sur :
-- la **visualisation** ;
-- la **comparaison spatiale et temporelle** ;
-- la **compréhension de la structure des infractions** ;
-- la **pédagogie et l’interprétation des résultats**.
-
-Elle s’adresse aussi bien à un **public académique** (projet de formation) qu’à un public
-souhaitant découvrir les dynamiques de la délinquance à partir de données ouvertes.
+- Analyser les **dynamiques territoriales et temporelles** de la délinquance en France  
+- Comparer les régions entre elles sur plusieurs années  
+- Étudier la **structure des infractions**, à un niveau détaillé et via **5 grandes catégories**  
+- Permettre une exploration **au niveau communal** à partir du nom de la commune  
+- Proposer une visualisation **pédagogique, interactive et reproductible**
 
 ---
 
-## 🎯 Objectifs de l’application
-
-La webapp permet notamment de :
-
-- visualiser l’**évolution du taux de délinquance par région** ;
-- comparer les régions entre elles pour une **année donnée** ;
-- analyser les **variations annuelles** du taux ;
-- explorer la **distribution** des taux régionaux ;
-- mettre en évidence des **tendances de fond** via un lissage temporel ;
-- analyser la **répartition des infractions** :
-  - au niveau détaillé (types d’infractions),
-  - et au niveau agrégé (5 grandes catégories) ;
-- étudier l’**évolution de la composition de la délinquance** dans le temps ;
-- identifier les **20 communes les plus importantes** par région et par année.
-
----
-
-## 🖥️ Structure de la webapp
-
-L’application est organisée en plusieurs pages accessibles via le menu Streamlit :
-
-### 🔹 Page d’accueil
-- Présentation de la webapp
-- Description des données utilisées
-- Méthodologie et indicateurs
-- Limites et précautions d’interprétation
-- Sources officielles et auteurs
-
-### 🔹 Page « Graphiques »
-- Courbes d’évolution du taux par région
-- Variations annuelles
-- Comparaisons régionales (année au choix)
-- Heatmap région × année
-- Distribution des taux (boxplots)
-- Tendance lissée (moyenne mobile)
-- Répartition des infractions (volumes et structure)
-- Évolution de la composition des infractions
-- Top 20 communes par région et par année
-
-Chaque graphique est accompagné d’une **phrase explicative** facilitant la lecture
-et l’interprétation.
-
----
-
-## 📁 Données utilisées
-
-### 🔸 Infractions
-- **Ministère de l’Intérieur – Service statistique ministériel de la sécurité intérieure (SSMSI)**
-- Données ouvertes disponibles sur data.gouv.fr :  
-  👉 https://www.data.gouv.fr/fr/datasets/statistiques-de-la-delinquance-enregistree/
-
-### 🔸 Population
-- **INSEE** — données démographiques utilisées pour le calcul des taux :  
-  👉 https://www.insee.fr/fr/statistiques
-
-### 🔸 Données géographiques
-- Fichier **GeoJSON des régions françaises**, utilisé pour la cartographie.
-
-Les données ont été **nettoyées, agrégées et restructurées** dans le cadre de ce projet
-à des fins d’analyse exploratoire.
-
----
-
-## 🔎 Méthodologie et indicateurs
-
-- Le **taux de délinquance** est exprimé pour **1 000 habitants (‰)** :
-
-- La **variation annuelle** correspond à la différence du taux entre deux années consécutives
-pour une même région.
-- Les infractions sont analysées à deux niveaux :
-- **niveau détaillé** (libellés d’origine),
-- **niveau agrégé** via 5 grandes catégories :
-  - Atteintes aux biens
-  - Atteintes aux personnes
-  - Violences
-  - Stupéfiants
-  - Infractions économiques
-
-L’analyse vise à identifier des **tendances générales et structurelles**, sans prétendre
-à une interprétation causale.
-
----
-
-## ⚠️ Limites et précautions d’interprétation
-
-- Les données analysées correspondent aux **infractions enregistrées** par les services
-de sécurité et non à la délinquance réelle.
-- Des phénomènes de **sous-déclaration** ou de changement de pratiques peuvent exister.
-- Les comparaisons territoriales doivent être interprétées avec prudence,
-notamment en raison de facteurs socio-économiques non pris en compte ici.
-- Cette application a une **finalité exploratoire et pédagogique**.
-
----
-
-## 🗂️ Structure du projet
-
-```text
-analyse-delinquance/
-├── app.py                      # Page d’accueil
-├── utils.py                    # Fonctions de chargement et de calcul
-├── df_analysis.csv             # Données nettoyées (peut être exclu du repo)
-├── regions.geojson             # Données géographiques
-├── pages/ 1_carte_interactive  # Carte interactive pour visualisation des résultats
-│   └── 2_graphiques.py         # Page principale d’analyse graphique
-├── requirements.txt            # Dépendances Python
-├── README.md                   # Documentation
-└── .gitignore
+## 🧱 Structure du projet
 
 
+delinquance-streamlit/
+├── notebooks/
+│   └── 01_Notebook_Communes.ipynb
+├── data/
+│   ├── communes_raw.csv
+│   ├── communes_clean.csv
+│   └── regions.geojson
+├── streamlit/
+│   ├── accueil.py
+│   ├── utils.py
+│   └── pages/
+│   │   ├── 1_carte_interactive.py
+│   │   └── 2_tableau_de_bord_analytique.py
+│   └── regions.geojson
+├── requirements.txt
+└── README.md
 
-### 1️⃣ Cloner le dépôt
-```bash
-git clone https://github.com/TON_PSEUDO/analyse-delinquance.git
-cd analyse-delinquance
+
+🔄 Préparation et nettoyage des données
+Le nettoyage et la préparation des données sont réalisés dans le notebook :
+
+📁 notebooks/01_Notebook_Communes.ipynb
+
+Ce notebook :
+
+nettoie les données brutes (valeurs manquantes, non diffusées) ;
+
+harmonise les types et les libellés ;
+
+calcule les indicateurs (taux pour 1 000 habitants, évolutions annuelles) ;
+
+construit une catégorisation en 5 grandes classes d’infractions ;
+
+génère le fichier final df_analysis.csv.
+
+👉 La webapp Streamlit repose exclusivement sur ce fichier consolidé.
+
+📁 Données utilisées
+🔹 Données de délinquance
+Source : Ministère de l’Intérieur – SSMSI
+
+Plateforme : https://www.data.gouv.fr
+
+Données publiques relatives aux infractions enregistrées
+
+🔹 Données démographiques
+Source : INSEE
+
+Utilisées pour le calcul des taux pour 1 000 habitants
+
+⚠️ Les fichiers de données brutes ne sont pas inclus dans ce dépôt en raison de leur volume.
+Ils sont accessibles publiquement via les sources officielles.
+
+📊 Webapp Streamlit
+L’application Streamlit permet :
+
+une carte interactive du taux de délinquance par région ;
+
+des graphiques temporels (évolution, variations annuelles) ;
+
+des comparaisons interrégionales pour une année donnée ;
+
+des analyses de structure par type d’infraction ;
+
+une exploration via 5 grandes catégories d’infractions ;
+
+une analyse au niveau communal, par recherche du nom de la commune.
+
+ℹ️ À propos du code INSEE
+Le code INSEE est un identifiant statistique officiel des communes, plus fiable que le code postal.
+L’utilisateur n’a pas besoin de le connaître : la recherche s’effectue par nom de commune.
+Les suffixes (ex. -les-Bains, -sur-Mer) peuvent ne pas être pris en compte selon les données sources.
+
+🚀 Lancer l’application en local
+1️⃣ Créer un environnement virtuel (recommandé)
+bash
+Copy code
+python -m venv venv
+source venv/bin/activate    # macOS / Linux
+# ou
+venv\Scripts\activate       # Windows
+
+2️⃣ Installer les dépendances
+bash
+Copy code
+pip install -r requirements.txt
+
+3️⃣ Lancer Streamlit
+bash
+Copy code
+streamlit run streamlit/accueil.py
+
+🌐 Déploiement (Streamlit Cloud)
+L’application est compatible avec Streamlit Cloud.
+
+Principe :
+
+le projet est hébergé sur GitHub (dépôt public) ;
+
+Streamlit Cloud installe automatiquement les dépendances ;
+
+chaque mise à jour du dépôt déclenche un redéploiement automatique.
+
+⚠️ Limites et précautions d’interprétation
+Les données analysées correspondent aux infractions enregistrées et non à la délinquance réelle
+(phénomène de sous-déclaration possible).
+
+Certaines valeurs peuvent être absentes ou non diffusées selon les territoires et les années.
+
+Les comparaisons territoriales doivent être interprétées avec prudence,
+en l’absence de variables socio-économiques complémentaires.
+
+Ce projet vise une analyse exploratoire, non causale.
+
+👥 Auteurs
+Projet réalisé en binôme par :
+
+Constance Keita
+GitHub : https://github.com/ConstanceKEITA
+
+Guillaume Patient
+GitHub : https://github.com/patientgui
+
+📜 Licence et usage
+Les données utilisées sont publiques et soumises aux licences des plateformes sources
+(data.gouv.fr, INSEE).
+
+Le code de ce projet est fourni à des fins pédagogiques et analytiques.

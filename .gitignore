@@ -1,0 +1,6 @@
+
+Data/communes_clean.csv
+Data/communes_raw.csv
+.DS_Store
+streamlit/__pycache__/
+*.pyc
